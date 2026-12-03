@@ -11,10 +11,14 @@ Versión en inglés: [CHANGELOG.en.md](CHANGELOG.en.md)
 
 ---
 
-## [1.1.3] — 2026-11-23
+## [1.1.3] — 2026-12-03
 
 ### Añadido
 
+- **Aviso con perfil fiscal India.** Al elegir la India en tu perfil, la
+  aplicación avisa de que su factura no está adaptada a lo que allí se exige a
+  una factura con GST, y de que lo confirmes con tu asesoría antes de usarla
+  como factura oficial. Hasta ahora no decía nada.
 - **La rectificativa corrige todo el documento, no solo importes e
   impuestos.** Además de la cantidad, la tarifa y los tipos, ahora se
   rectifican los datos del cliente (nombre, empresa, domicilio, país,
@@ -50,9 +54,67 @@ Versión en inglés: [CHANGELOG.en.md](CHANGELOG.en.md)
   presupuestado no se mueve solo: los porcentajes quedan congelados dentro del
   desglose del proyecto, con el nombre del tarifario con el que se hizo, así
   que editar, renombrar o borrar uno en Configuración no cambia ningún importe.
+- **La factura original se puede volver a descargar después de
+  rectificarla.** Al rectificar, la aplicación guarda el documento que se
+  sustituye, y la ficha del proyecto ofrece en «Documentos anteriores» el PDF
+  de la factura original y de cada rectificativa ya sustituida, con su número,
+  su fecha y sus importes. Las facturas rectificadas antes de que existiera
+  esta copia aparecen en la lista sin copia guardada.
+- **La factura emitida desde Francia lleva las menciones que pide allí la
+  norma.** Con Francia como país fiscal, «Perfil del traductor» pide la forma
+  jurídica (empresario individual o sociedad) y, de una sociedad, el capital y
+  la ciudad del RCS, además del número de IVA intracomunitario. La factura
+  imprime «EI» tras el nombre o, justo debajo, la forma y el capital; el RCS y
+  el número de IVA junto al SIRET; la fecha de la prestación siempre; y al pie
+  la naturaleza de las operaciones, el descuento por pronto pago («néant»), el
+  tipo de las penalidades por retraso (con su artículo del Code de commerce) y
+  la indemnización de 40 € por gastos de cobro (esta, solo a clientes con
+  identificador fiscal). La factura entera va en francés y en inglés, como
+  pide en Francia la ley Toubon: rótulos, totales, condiciones de pago,
+  rectificativa, menciones de IVA y el mes de las fechas, y las cifras van a
+  la francesa («2 800» palabras, «387,20 €»); también los términos
+  de pago que propone la aplicación y el mes del título de las cuotas
+  recurrentes. El presupuesto lleva también esa identidad del emisor («EI», o
+  la forma y el capital, el SIRET y el RCS), aunque siga en inglés. A una empresa de
+  otro país de la UE, la mención de inversión del sujeto pasivo empieza por
+  «Autoliquidation». Si falta alguno de esos datos, el diálogo de emisión dice cuál;
+  y si la factura va a llevar «Autoliquidation» y en Perfil no está tu número de
+  IVA intracomunitario, también lo avisa: en ese caso es obligatorio, aunque
+  estés en franquicia.
+- **Aviso al facturar con IVA en otra divisa.** Con el perfil fiscal España,
+  si la factura va en una divisa que no es el euro y lleva IVA, los diálogos de
+  emitir y de rectificar recuerdan que la cuota tiene que constar también en
+  euros y que se escriba en «Términos de pago», que se imprimen en la factura.
+  La aplicación no hace la conversión.
 
 ### Cambiado
 
+- **En el CSV y el Excel contables, la rectificativa va por diferencias.** Su
+  fila lleva lo que cambia frente a la factura que corrige (en negativo si
+  baja), y una columna nueva, «Factura rectificada», dice cuál es. Así sumar
+  cada columna da la cifra del periodo: antes la original y la rectificativa
+  iban con sus importes completos y la base de una factura rectificada se
+  contaba dos veces. Si la rectificativa cambia el tipo de IVA o de retención,
+  salen dos filas con su número: una que anula lo anterior y otra con lo nuevo.
+  Las columnas «Base rectificada» y «Cuota rectificada» desaparecen.
+- **Gestrics solo admite el alfabeto latino.** El latín con todos sus acentos y
+  letras propias (polaco, checo, turco, rumano, vietnamita, islandés…) sigue
+  entrando y saliendo bien en la factura; cualquier otro alfabeto —griego,
+  cirílico, árabe, hebreo, japonés, chino, coreano, hindi, tailandés…— ya no se
+  admite en ningún dato: ni en contactos (al importar una hoja, esas filas se
+  cuentan aparte), ni en proyectos, glosario, plantillas o perfil. La factura
+  y el presupuesto tampoco lo imprimen: el diálogo de emisión lo dice y no deja
+  emitir. Una copia de seguridad antigua se sigue restaurando entera.
+- **La factura, a dos columnas.** Tus datos van a la izquierda y los del
+  cliente («Bill to»), a la derecha, debajo del número y las fechas. Con todos
+  los datos rellenos (teléfono, correo, LinkedIn, ProZ, web, número de pedido)
+  y una nota de IVA, una factura a una agencia de la UE con enlace de pago
+  dejaba las condiciones de pago solas en una segunda página; ahora cabe en una.
+  Y si la tabla de servicios no cabe en la primera página (un cliente con una
+  dirección muy larga y un desglose CAT completo), la página siguiente repite
+  la cabecera de la tabla: antes, las filas que pasaban eran cifras sin rótulo.
+  El presupuesto, igual; y en él, además, cada celda que no cabía abría una
+  página para ella sola.
 - **Tu tarifario se llama «Mi tarifario».** En los selectores aparecía como
   «El mío», y los avisos de Configuración hablaban de «el tuyo»; ahora dicen
   «tu tarifario».
@@ -93,6 +155,16 @@ Versión en inglés: [CHANGELOG.en.md](CHANGELOG.en.md)
 
 ### Corregido
 
+- **El país ya no sale dos veces en la factura ni en el presupuesto.** Si la
+  dirección terminaba en el país («…, 75001 Paris, France»), el documento lo
+  repetía en la línea de debajo, tanto el tuyo como el del cliente. Ahora esa
+  línea se omite cuando la dirección ya lo dice, se escriba como se escriba
+  («France», «Francia» o «FR»). Y el ejemplo del campo «Dirección» del Perfil
+  ya no pide el país, que se elige en «País fiscal».
+- **Los datos del remitente y del destinatario, con la misma separación entre
+  todos sus renglones.** En la factura y en el presupuesto, una dirección de
+  varios renglones salía más apretada que el resto, y el primer dato quedaba a
+  distinta distancia de su título.
 - **Desconectar Stripe dejaba vivos los enlaces de pago ya creados.** El PDF
   de la factura seguía imprimiendo «Pay online» y el correo de factura y los
   recordatorios seguían ofreciendo el enlace; y al marcar la factura cobrada,

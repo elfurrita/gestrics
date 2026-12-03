@@ -10,10 +10,15 @@ Spanish version: [CHANGELOG.md](CHANGELOG.md)
 
 ---
 
-## [1.1.3] — 2026-11-23
+## [1.1.3] — 2026-12-03
 
 ### Added
 
+- **Notice with the India tax profile.** When you choose India in your
+  profile, the app now warns that its invoice isn't adapted to what is
+  required there of a GST invoice, and that you should confirm with your
+  accountant before using it as your official invoice. Until now it said
+  nothing.
 - **A corrective invoice now corrects the whole document, not just amounts
   and taxes.** Besides the quantity, the rate and the tax rates, you can now
   correct the client's details (name, company, address, country, phone, email
@@ -48,9 +53,65 @@ Spanish version: [CHANGELOG.md](CHANGELOG.md)
   percentages are frozen inside the project's breakdown, along with the name of
   the grid they came from, so editing, renaming or deleting one in Settings
   changes no amount.
+- **The original invoice can be downloaded again after correcting it.** When
+  you correct an invoice, the app keeps the document being replaced, and the
+  project page lists the original invoice and every replaced corrective
+  invoice under "Earlier documents", as PDFs with their own number, date and
+  amounts. Invoices corrected before the app kept these copies appear in that
+  list with no saved copy.
+- **Invoices issued from France carry the statements French rules require.**
+  With France as the tax country, "Translator profile" asks for your legal form
+  (sole trader or company) and, for a company, its share capital and RCS
+  registry city, plus your EU VAT number. The invoice prints "EI" after your
+  name or, right below it, the legal form and capital; the RCS and the VAT
+  number next to the SIRET; the service date every time; and at the foot the
+  nature of the supplies, the early payment discount ("néant"), the late
+  payment penalty rate (with its Code de commerce article) and the €40 fixed
+  indemnity for recovery costs (the latter only for clients with a tax ID).
+  The whole invoice is in French and English, as France's Toubon law requires:
+  labels, totals, payment terms, corrective invoice text, VAT statements and
+  the month in dates, with figures in French format ("2 800" words,
+  "387,20 €"), plus the payment terms the app suggests and the month in
+  recurring invoice titles. Quotes carry the same issuer identity ("EI", or the
+  legal form and capital, the SIRET and the RCS), though they stay in English. For a business in another EU country, the
+  reverse charge statement starts with "Autoliquidation". If any of those details is
+  missing, the issue dialog says which; and if the invoice will carry
+  "Autoliquidation" and your intra-EU VAT number isn't in Profile, it says so
+  too: in that case it is mandatory, even under the franchise scheme.
+- **A warning when invoicing with VAT in another currency.** With the Spain
+  fiscal profile, if the invoice is in a currency other than the euro and
+  carries VAT, the issue and correction dialogs remind you that the tax amount
+  must also be stated in euros and that it goes under "Payment terms", which
+  are printed on the invoice. The app does not do the conversion.
 
 ### Changed
 
+- **In the accounting CSV and Excel files, a corrective invoice now shows the
+  difference.** Its row carries what changes against the invoice it corrects
+  (negative if it goes down), and a new "Corrects invoice" column says which
+  one. Adding up each column now gives the figure for the period: before, the
+  original and the corrective invoice both carried their full amounts and the
+  base of a corrected invoice was counted twice. If the corrective invoice
+  changes the VAT or withholding rate, there are two rows under its number: one
+  cancelling the previous amounts and one with the new ones. The "Corrected
+  base" and "Corrected VAT amount" columns are gone.
+- **Gestrics only supports the Latin alphabet.** Latin with all its accents and
+  letters (Polish, Czech, Turkish, Romanian, Vietnamese, Icelandic…) still goes
+  in and prints correctly on the invoice; any other script —Greek, Cyrillic,
+  Arabic, Hebrew, Japanese, Chinese, Korean, Hindi, Thai…— is no longer accepted
+  in any field: not in contacts (when importing a spreadsheet, those rows are
+  counted separately), projects, glossary, templates or profile. The invoice
+  and the quote won't print it either: the issue dialog says so and won't
+  issue. An older backup still restores in full.
+- **The invoice now has two columns.** Your details go on the left and the
+  client's ("Bill to") on the right, below the number and dates. With every
+  field filled in (phone, email, LinkedIn, ProZ, website, PO number) and a VAT
+  note, an invoice to an EU agency with a payment link left the payment terms
+  alone on a second page; it now fits on one. And if the services table doesn't
+  fit on the first page (a client with a very long address and a full CAT
+  breakdown), the next page repeats the table header: before, the rows carried
+  over were figures with no column labels. The same goes for the quote, where
+  each cell that didn't fit also opened a page of its own.
 - **Your own rate grid is called "My rate grid".** The selectors showed it as
   "Mine", and the Settings messages spoke of "yours"; they now say "your rate
   grid".
@@ -90,6 +151,15 @@ Spanish version: [CHANGELOG.md](CHANGELOG.md)
 
 ### Fixed
 
+- **The country no longer appears twice on the invoice or the quote.** If the
+  address ended with the country ("…, 75001 Paris, France"), the document
+  repeated it on the line below, both yours and the client's. That line is
+  now left out when the address already says it, however it is written
+  ("France", "Francia" or "FR"). And the example in the Profile "Address"
+  field no longer asks for the country, which you choose under "Tax country".
+- **The sender's and recipient's details now have the same spacing between all
+  their lines.** On the invoice and the quote, a multi-line address was tighter
+  than the rest, and the first detail sat at a different distance from its title.
 - **Disconnecting Stripe left existing payment links active.** The invoice PDF
   still printed "Pay online", and the invoice email and payment reminders still
   offered the link; and once the invoice was marked as paid, with no key stored
