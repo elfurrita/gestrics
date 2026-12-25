@@ -8,7 +8,7 @@ Spanish version: [CHANGELOG.md](CHANGELOG.md)
 
 ---
 
-## [1.1.3] — 2026-12-03
+## [1.1.3] — 2026-12-26
 
 - **One CAT match-rate grid per client**, instead of a single one.
 - **A corrective invoice can fix the whole document**: amounts, taxes, the client's details and yours.
@@ -17,7 +17,14 @@ Spanish version: [CHANGELOG.md](CHANGELOG.md)
 - **Before restoring a backup**, the app compares it with what you have and saves a copy of your current data.
 - **A two-column invoice**: your details on the left, the client's on the right.
 - **In the accounting export, corrective invoices are listed as differences**, so each column adds up to the period's figure.
-- **A warning when invoicing with VAT in another currency** under the Spain tax profile.
+- **VAT also stated in euros when you invoice in another currency**: you enter the exchange rate and the invoice shows the amount.
+- **Under the Spain tax profile, VAT and withholding follow the law**: the client's details say whether they are a business or a private individual, their territory and whether their VAT number was checked in VIES, and the invoice proposes the rates and the statement that apply, including the VAT exemption for translating literary, scientific or artistic works.
+- **Preview of the invoice and of the corrective invoice** before issuing them: the exact PDF, marked as a draft, before it gets a number.
+- **Quotes to private clients include VAT and the total** with the Spain tax profile, in the PDF and in the email.
+- **Mandatory e-invoicing notice for 16 more countries**, including Belgium, Croatia, Norway and Slovakia.
+- **A warning if your changes are not being saved** to disk. And if the database is damaged, the app repairs it or, when it cannot, lets you set it aside and restore your backup.
+- **Your email password only travels encrypted**: if the server does not offer a secure connection, Gestrics does not send it and tells you.
+- **The app's engine is up to date** with security patches. On Mac, macOS 13 or later is required.
 
 ## [1.1.2] — 2026-10-28
 

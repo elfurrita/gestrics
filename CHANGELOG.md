@@ -8,7 +8,7 @@ Versión en inglés: [CHANGELOG.en.md](CHANGELOG.en.md)
 
 ---
 
-## [1.1.3] — 2026-12-03
+## [1.1.3] — 2026-12-26
 
 - **Un tarifario de coincidencias CAT por cliente**, en vez de uno solo.
 - **La rectificativa corrige todo el documento**: importes, impuestos, datos del cliente y tus datos.
@@ -17,7 +17,14 @@ Versión en inglés: [CHANGELOG.en.md](CHANGELOG.en.md)
 - **Antes de restaurar una copia**, la aplicación compara su contenido con lo que tienes y guarda una copia de lo actual.
 - **La factura, a dos columnas**: tus datos a la izquierda y los del cliente a la derecha.
 - **En la exportación contable, la rectificativa va por diferencias**, y cada columna suma la cifra del periodo.
-- **Aviso al facturar con IVA en otra divisa** con el perfil fiscal España.
+- **El IVA también en euros al facturar en otra moneda**: escribes el tipo de cambio y la factura lleva el importe.
+- **Con el perfil fiscal España, el IVA y la retención salen de la ley**: la ficha del cliente dice si es empresa o particular, su territorio y si su número de IVA está comprobado en VIES, y la factura propone los tipos y la mención que tocan, incluida la exención de la traducción de obras literarias, científicas o artísticas.
+- **Vista previa de la factura y de la rectificativa** antes de emitirlas: el PDF exacto, con la marca de borrador, antes de que tenga número.
+- **El presupuesto a un particular lleva el IVA y el total** con el perfil fiscal España, en el PDF y en el correo.
+- **Aviso de factura electrónica obligatoria en 16 países más**, entre ellos Bélgica, Croacia, Noruega y Eslovaquia.
+- **Aviso si los cambios no se están guardando** en el disco. Y si la base de datos está dañada, la aplicación la repara o, si no se puede, te deja apartarla y restaurar tu copia.
+- **La contraseña del correo solo viaja cifrada**: si el servidor no ofrece una conexión segura, Gestrics no la envía y te avisa.
+- **El motor de la aplicación, al día** con los parches de seguridad. En Mac hace falta macOS 13 o posterior.
 
 ## [1.1.2] — 2026-10-28
 
